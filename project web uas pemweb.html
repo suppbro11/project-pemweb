@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnership - The Right Job for the Right You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS UTAMA --- */
+        :root {
+            --primary-navy: #19486A;
+            --accent-pink: #DD1367;
+            --bg-light: #f4f7f6;
+            --text-dark: #333;
+            --white: #ffffff;
+            --border-radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+        a { text-decoration: none; color: inherit; cursor: pointer; transition: 0.3s; }
+        
+        /* Toolbar */
+        .a11y-bar { background-color: #000; color: white; padding: 8px 5%; display: flex; justify-content: flex-end; align-items: center; gap: 15px; font-size: 0.9rem; }
+        .a11y-btn { background: #333; border: 1px solid #555; color: white; padding: 4px 12px; cursor: pointer; border-radius: 4px; display: flex; align-items: center; gap: 5px; font-size: 0.85rem; }
+        .a11y-btn:hover { background-color: var(--accent-pink); border-color: var(--accent-pink); }
+
+        /* Navbar */
+        header { background-color: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-navy); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { font-weight: 600; color: var(--primary-navy); }
+        .nav-links a:hover { color: var(--accent-pink); }
+        .btn-login { border: 2px solid var(--primary-navy); padding: 8px 20px; border-radius: 50px; font-weight: bold; }
+        .btn-signup { background-color: var(--primary-navy); color: white !important; padding: 8px 20px; border-radius: 50px; }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(25, 72, 106, 0.85), rgba(25, 72, 106, 0.7)), url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 15px; line-height: 1.2; }
+        .search-box { background: white; padding: 10px; border-radius: 50px; display: flex; max-width: 700px; margin: 0 auto; }
+        .search-input { border: none; padding: 15px 20px; flex: 1; outline: none; border-radius: 50px 0 0 50px; }
+        .btn-search { background-color: var(--accent-pink); color: white; border: none; padding: 10px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; }
+        .slogan-text { margin-top: 25px; font-size: 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 600; font-style: italic; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); animation: fadeIn 2s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Content */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; flex: 1; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+        .section-header h2 { color: var(--primary-navy); font-size: 2rem; }
+        .job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        
+        /* JOB CARD STYLES */
+        .job-card { background: white; border-radius: var(--border-radius); padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.3s; border-left: 5px solid transparent; position: relative; display: flex; flex-direction: column; }
+        .job-card:hover { transform: translateY(-5px); border-left: 5px solid var(--accent-pink); }
+        .job-header-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        
+        .btn-voice { background: #eef2f5; color: var(--primary-navy); border: none; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 5px; margin-left: auto; margin-right: 10px; }
+        .btn-voice.active { background: var(--accent-pink); color: white; }
+
+        .company-logo { width: 50px; height: 50px; background: #eee; border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-navy); }
+        .job-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-navy); }
+        .company-name { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; background: #eef2f5; color: #555; font-weight: 600; }
+        .tag.inclusive { background-color: rgba(25, 72, 106, 0.1); color: var(--primary-navy); border: 1px solid var(--primary-navy); }
+        .tag.urgent { background-color: rgba(221, 19, 103, 0.1); color: var(--accent-pink); }
+        
+        .job-desc { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+
+        /* NEW: JOB CRITERIA LIST */
+        .job-criteria {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.85rem;
+            color: #444;
+            background-color: #fcfcfc;
+            padding: 10px 10px 10px 30px;
+            border-radius: 8px;
+            border: 1px dashed #ddd;
+        }
+        .job-criteria li { margin-bottom: 4px; }
+
+        .btn-apply { margin-top: auto; display: block; text-align: center; width: 100%; padding: 10px; border: 1px solid var(--primary-navy); color: var(--primary-navy); border-radius: 5px; font-weight: 600; transition: 0.3s; }
+        .btn-apply:hover { background-color: var(--primary-navy); color: white; }
+
+        /* Pagination Styles */
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 40px; }
+        .page-btn { padding: 10px 20px; border: 1px solid var(--primary-navy); background: white; color: var(--primary-navy); border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .page-btn:hover { background: #eee; }
+        .page-btn.active { background: var(--primary-navy); color: white; }
+
+        /* Footer & Others */
+        .about-content { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .sdg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .sdg-card { background: #f9f9f9; padding: 30px; border-radius: 10px; border-top: 5px solid var(--primary-navy); }
+        
+        footer { background-color: var(--primary-navy); color: white; padding: 50px 5%; margin-top: 80px; }
+        .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-col { flex: 1; min-width: 250px; }
+        .footer-col h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--accent-pink); }
+        .footer-link { color: #ddd; text-decoration: none; display: inline-block; margin-top: 15px; border: 1px solid white; padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; }
+        .footer-link:hover { background: white; color: var(--primary-navy); }
+        .social-icons { display: flex; gap: 20px; align-items: center; }
+        .social-btn { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; transition: 0.3s; }
+        .social-btn:hover { background: var(--accent-pink); transform: translateY(-3px); }
+        .map-section { display: flex; align-items: center; gap: 15px; }
+        .map-icon { font-size: 2rem; color: var(--accent-pink); background: rgba(255,255,255,0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .address-text { font-size: 0.9rem; color: #ddd; line-height: 1.4; }
+        .address-text a { color: white; text-decoration: underline; }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+        .modal-content { background-color: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; text-align: center; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; }
+        .form-input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .submit-btn { width: 100%; background-color: var(--primary-navy); color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        
+        .page-section { display: block; animation: fadeIn 0.5s; }
+        .hidden { display: none !important; }
+        body.high-contrast { background-color: black; color: yellow; }
+        body.high-contrast .job-card, body.high-contrast header, body.high-contrast .about-content, body.high-contrast .sdg-card, body.high-contrast footer { background-color: #222; color: yellow; border: 1px solid yellow; }
+    </style>
+</head>
+<body>
+
+    <div class="a11y-bar">
+        <span><i class="fa-solid fa-universal-access"></i> Tools:</span>
+        <button class="a11y-btn" onclick="toggleContrast()"><i class="fa-solid fa-circle-half-stroke"></i> Kontras</button>
+        <button class="a11y-btn" onclick="toggleTextSize()"><i class="fa-solid fa-text-height"></i> Teks</button>
+    </div>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-handshake-simple" style="color:var(--accent-pink)"></i> PARTNERSHIP</div>
+        <nav class="nav-links" id="navLinks">
+            <a onclick="showHome()">Beranda</a>
+            <a onclick="showAllJobs(1)">Cari Lowongan</a>
+            <a class="btn-login" onclick="openModal('login')">Masuk</a>
+            <a class="btn-signup" onclick="openModal('register')">Daftar</a>
+        </nav>
+        <div class="nav-links" id="userMenu" style="display: none;">
+            <span style="font-weight: bold; color: var(--primary-navy);" id="userNameDisplay">Halo, User</span>
+            <a href="#" onclick="logout()" style="color: var(--accent-pink); font-size: 0.9rem;">(Keluar)</a>
+        </div>
+    </header>
+
+    <div id="homePage" class="page-section">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Karir Tanpa Batas.<br>Peluang Untuk Semua.</h1>
+                <p>Membangun jembatan antara talenta luar biasa dan perusahaan inklusif.</p>
+                <div class="search-box">
+                    <input type="text" id="heroSearchInput" class="search-input" placeholder="Ketik posisi atau perusahaan...">
+                    <button type="button" class="btn-search" onclick="handleSearch('hero')">Cari</button>
+                </div>
+                <div class="slogan-text">"The Right Job for the Right You"</div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="section-header">
+                <h2>Lowongan Unggulan</h2>
+                <a onclick="showAllJobs(1)" style="color: var(--accent-pink); font-weight: bold; cursor: pointer;">Lihat Semua &rarr;</a>
+            </div>
+            <div class="job-grid">
+                <div class="job-card">
+                    <div class="job-header-row"><div class="company-logo">H</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                    <div class="job-title">Admin Input Data</div><div class="company-name">PT Harapan Digital • Jakarta</div>
+                    <div class="tags"><span class="tag inclusive">Full WFH</span></div>
+                    <p class="job-desc">Input data pelanggan. Komunikasi via chat.</p>
+                    <ul class="job-criteria">
+                        <li>Menguasai Ms. Excel dasar</li>
+                        <li>Teliti dan detail</li>
+                        <li>Memiliki Laptop/PC sendiri</li>
+                        <li>Koneksi internet stabil</li>
+                    </ul>
+                    <a class="btn-apply" onclick="checkLoginForApply()">Lamar Sekarang</a>
+                </div>
+                <div class="job-card">
+                    <div class="job-header-row"><div class="company-logo">K</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                    <div class="job-title">Desainer Grafis Junior</div><div class="company-name">CV Kreatif Bersama • Bandung</div>
+                    <div class="tags"><span class="tag inclusive">Akses Kursi Roda</span></div>
+                    <p class="job-desc">Membuat konten sosmed. Akses ramp tersedia.</p>
+                    <ul class="job-criteria">
+                        <li>Menguasai Canva/Adobe</li>
+                        <li>Kreatif & Inovatif</li>
+                        <li>Melampirkan Portofolio</li>
+                        <li>Mampu bekerja sesuai deadline</li>
+                    </ul>
+                    <a class="btn-apply" onclick="checkLoginForApply()">Lamar Sekarang</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="allJobsPage" class="page-section hidden">
+        <section class="container" style="margin-top: 40px;">
+            <div style="margin-bottom: 20px;">
+                <a onclick="showHome()" style="color: #666; cursor: pointer; font-weight: 600;">&larr; Kembali ke Beranda</a>
+            </div>
+            <h2 id="jobsPageTitle" style="color: var(--primary-navy); margin-bottom: 30px;">Semua Lowongan Tersedia</h2>
+
+            <div id="searchResultsContainer" class="hidden">
+                <p id="searchCount" style="margin-bottom: 20px; color: var(--accent-pink); font-weight: bold;">Menampilkan hasil pencarian...</p>
+                <div class="job-grid" id="searchResultsGrid"></div>
+                <div style="margin-top: 30px; text-align: center;"><button onclick="clearSearch()" class="page-btn">Reset Pencarian / Tampilkan Semua</button></div>
+            </div>
+
+            <div id="paginationContainer">
+                
+                <div id="jobs-p1" class="job-page">
+                    <div class="job-grid">
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">H</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Admin Input Data</div><div class="company-name">PT Harapan Digital</div><div class="tags"><span class="tag inclusive">WFH</span></div>
+                            <p class="job-desc">Input data administrasi.</p>
+                            <ul class="job-criteria"><li>Min. SMA/SMK</li><li>Teliti input angka</li><li>Bisa Excel Dasar</li><li>Komunikatif via Text</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">L</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Staff Packing</div><div class="company-name">Logistik Maju</div><div class="tags"><span class="tag inclusive">Ramah Tuli</span></div>
+                            <p class="job-desc">Packing barang paket.</p>
+                            <ul class="job-criteria"><li>Fisik tangan kuat</li><li>Cekatan & Rapi</li><li>Memahami instruksi visual</li><li>Min. Lulusan SMP</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">S</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Programmer Web</div><div class="company-name">Solusi Tech</div><div class="tags"><span class="tag inclusive">Hybrid</span></div>
+                            <p class="job-desc">Coding frontend web.</p>
+                            <ul class="job-criteria"><li>Menguasai HTML/CSS/JS</li><li>Logika Pemrograman Kuat</li><li>Min. SMK RPL/IT</li><li>Bisa kerja tim</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">B</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Telemarketing</div><div class="company-name">Bintang Corp</div><div class="tags"><span class="tag inclusive">Screen Reader</span></div>
+                            <p class="job-desc">Menawarkan produk via telp.</p>
+                            <ul class="job-criteria"><li>Suara jelas & ramah</li><li>Kemampuan persuasi</li><li>Target oriented</li><li>Min. Pendidikan SMA</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">M</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Penulis Konten</div><div class="company-name">Media Kita</div><div class="tags"><span class="tag inclusive">Fleksibel</span></div>
+                            <p class="job-desc">Menulis artikel blog.</p>
+                            <ul class="job-criteria"><li>Hobi menulis</li><li>Paham EYD/PUEBI</li><li>Suka riset topik</li><li>Kreatif menyusun kata</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">K</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Desainer Grafis</div><div class="company-name">Kreatif Bersama</div><div class="tags"><span class="tag inclusive">Kursi Roda</span></div>
+                            <p class="job-desc">Desain visual sosmed.</p>
+                            <ul class="job-criteria"><li>Wajib ada Portofolio</li><li>Bisa Photoshop/Canva</li><li>Paham komposisi warna</li><li>Min. SMK Multimedia</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="jobs-p2" class="job-page hidden">
+                    <div class="job-grid">
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">F</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Keuangan Data Entry</div><div class="company-name">PT Solusi Keuangan</div><div class="tags"><span class="tag inclusive">Neurodivergent</span></div>
+                            <p class="job-desc">Input data invoice.</p>
+                            <ul class="job-criteria"><li>Paham Akuntansi Dasar</li><li>Sangat teliti angka</li><li>Jujur & Disiplin</li><li>Min. D3 Ekonomi</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">E</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Chat Support</div><div class="company-name">E-Commerce Maju</div><div class="tags"><span class="tag inclusive">Ramah Tuli</span></div>
+                            <p class="job-desc">Balas chat customer.</p>
+                            <ul class="job-criteria"><li>Ketik cepat & benar</li><li>Bahasa santun</li><li>Sabar menghadapi klien</li><li>Min. SMA/SMK</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">G</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Translator Dokumen</div><div class="company-name">Global Bahasa</div><div class="tags"><span class="tag inclusive">Remote</span></div>
+                            <p class="job-desc">Terjemah Inggris-Indo.</p>
+                            <ul class="job-criteria"><li>TOEFL Min 500</li><li>Tata bahasa baik</li><li>Tepat waktu</li><li>Memiliki Laptop</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">A</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Admin Sosmed</div><div class="company-name">Agency Kreatif</div><div class="tags"><span class="tag inclusive">Fleksibel</span></div>
+                            <p class="job-desc">Jadwal posting IG.</p>
+                            <ul class="job-criteria"><li>Aktif di Sosmed</li><li>Paham tren terkini</li><li>Bisa copywriting dasar</li><li>Hp mendukung</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">D</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">QA Tester Manual</div><div class="company-name">Dev Studio</div><div class="tags"><span class="tag inclusive">Fokus Detail</span></div>
+                            <p class="job-desc">Cek bug aplikasi.</p>
+                            <ul class="job-criteria"><li>Sangat detail/teliti</li><li>Bisa buat laporan</li><li>Paham flow aplikasi</li><li>Min. SMK IT</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">S</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Voice Over Talent</div><div class="company-name">Studio Suara</div><div class="tags"><span class="tag inclusive">Tunanetra Friendly</span></div>
+                            <p class="job-desc">Isi suara iklan.</p>
+                            <ul class="job-criteria"><li>Warna suara unik</li><li>Intonasi baik</li><li>Bisa rekam di Hp</li><li>Min. SMA</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="jobs-p3" class="job-page hidden">
+                    <div class="job-grid">
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">C</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">HR Admin Asisten</div><div class="company-name">Consulting Group</div><div class="tags"><span class="tag inclusive">Akses Lift</span></div>
+                            <p class="job-desc">Rekap absen pegawai.</p>
+                            <ul class="job-criteria"><li>Bisa Ms. Office</li><li>Rapih administrasi</li><li>Dapat menjaga rahasia</li><li>Min. D3 Manajemen</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">V</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Video Editor Basic</div><div class="company-name">Media V</div><div class="tags"><span class="tag inclusive">Ramah Tuli</span></div>
+                            <p class="job-desc">Potong sambung video.</p>
+                            <ul class="job-criteria"><li>Bisa CapCut/Premiere</li><li>Paham visual story</li><li>Kreatif</li><li>Lampirkan karya</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">E</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Tutor Matematika</div><div class="company-name">Edukasi Pintar</div><div class="tags"><span class="tag inclusive">Remote Zoom</span></div>
+                            <p class="job-desc">Ajar anak SD online.</p>
+                            <ul class="job-criteria"><li>Suka anak kecil</li><li>Sabar mengajar</li><li>Paham MTK Dasar</li><li>Min. Mahasiswa</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">J</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Virtual Assistant</div><div class="company-name">Jasa Bantu</div><div class="tags"><span class="tag inclusive">WFH</span></div>
+                            <p class="job-desc">Atur jadwal meeting.</p>
+                            <ul class="job-criteria"><li>Organisir jadwal</li><li>Bisa Google Calendar</li><li>Respon cepat</li><li>Min. SMA/D3</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">D</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">SEO Copywriter</div><div class="company-name">Digital Agency</div><div class="tags"><span class="tag inclusive">Fleksibel</span></div>
+                            <p class="job-desc">Tulis artikel web.</p>
+                            <ul class="job-criteria"><li>Paham dasar SEO</li><li>Riset Keyword</li><li>Tulisan enak dibaca</li><li>Target 1 artikel/hari</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-header-row"><div class="company-logo">R</div><button class="btn-voice" onclick="readJob(this)">Baca Info</button></div>
+                            <div class="job-title">Pengetik Transkrip</div><div class="company-name">Research Center</div><div class="tags"><span class="tag inclusive">Ramah Tuli</span></div>
+                            <p class="job-desc">Ketik rekaman audio.</p>
+                            <ul class="job-criteria"><li>Pendengaran baik</li><li>Ketik 10 jari</li><li>Ejaan PUEBI baik</li><li>Punya Laptop</li></ul>
+                            <a class="btn-apply" onclick="checkLoginForApply()">Lamar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn active" id="btn-p1" onclick="showJobPage(1)">1</button>
+                    <button class="page-btn" id="btn-p2" onclick="showJobPage(2)">2</button>
+                    <button class="page-btn" id="btn-p3" onclick="showJobPage(3)">3</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="aboutPage" class="page-section hidden">
+        <section class="container" style="margin-top: 50px;">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+                <h1 style="color: var(--primary-navy); margin-bottom: 20px;">Tentang Partnership</h1>
+                <p style="font-size: 1.1rem; color: #555;">Website Partnership adalah inisiatif digital untuk menjembatani talenta disabilitas dengan perusahaan inklusif.</p>
+                <div style="margin-top: 30px;"><a onclick="showHome()" class="btn-apply" style="display:inline-block; width:auto; padding: 10px 30px; background:var(--primary-navy); color:white;">Kembali ke Beranda</a></div>
+            </div>
+            <h2 style="text-align: center; color: var(--primary-navy);">Komitmen Terhadap SDGs</h2>
+            <div class="sdg-grid">
+                <div class="sdg-card" style="border-top-color: var(--accent-pink);"><span class="sdg-icon" style="color: var(--accent-pink);"><i class="fa-solid fa-scale-balanced"></i></span><h3>SDG 10: Berkurangnya Kesenjangan</h3><p>Mendukung inklusi sosial ekonomi.</p></div>
+                <div class="sdg-card" style="border-top-color: var(--primary-navy);"><span class="sdg-icon" style="color: var(--primary-navy);"><i class="fa-solid fa-hands-holding-circle"></i></span><h3>SDG 17: Kemitraan untuk Tujuan</h3><p>Kolaborasi multisektor.</p></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>PARTNERSHIP</h3>
+                <p>&copy; 2024 Partnership Indonesia.</p>
+                <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">Mendukung SDG 10 & 17.</p>
+                <a onclick="showAbout()" class="footer-link"><i class="fa-solid fa-circle-info"></i> Tentang Kami</a>
+            </div>
+            <div class="footer-col">
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/itpln" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/itpln" target="_blank" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://twitter.com/itpln" target="_blank" class="social-btn" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="map-section">
+                    <a href="https://goo.gl/maps/Q3f5fXyXyXyXyXyX" target="_blank" class="map-icon" title="Lihat Peta"><i class="fa-solid fa-map-location-dot"></i></a>
+                    <div class="address-text">Jl. Lingkar Luar Barat, Duri Kosambi,<br>Jakarta Barat 11750.<br><a href="https://goo.gl/maps/Q3f5fXyXyXyXyXyX" target="_blank">Lihat di Google Maps</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="loginForm">
+                <h3 style="margin-bottom:15px; color:var(--primary-navy)">Masuk</h3>
+                <input type="email" id="loginEmail" class="form-input" placeholder="Email">
+                <input type="password" id="loginPass" class="form-input" placeholder="Password">
+                <button class="submit-btn" onclick="handleLogin()">Masuk</button>
+                <p style="margin-top:10px; font-size:0.9rem;">Belum punya akun? <a onclick="switchView('register')" style="color:var(--accent-pink)">Daftar</a></p>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <h3 style="margin-bottom:15px; color:var(--primary-navy)">Daftar Baru</h3>
+                <input type="email" id="regEmail" class="form-input" placeholder="Email">
+                <input type="password" id="regPass" class="form-input" placeholder="Password">
+                <input type="password" id="regPassConfirm" class="form-input" placeholder="Konfirmasi Password">
+                <button class="submit-btn" onclick="handleRegister()">Daftar</button>
+                <p style="margin-top:10px; font-size:0.9rem;">Sudah punya akun? <a onclick="switchView('login')" style="color:var(--accent-pink)">Masuk</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- NAVIGASI HALAMAN UTAMA ---
+        const homePage = document.getElementById('homePage');
+        const allJobsPage = document.getElementById('allJobsPage');
+        const aboutPage = document.getElementById('aboutPage');
+        const searchResultsContainer = document.getElementById('searchResultsContainer');
+        const paginationContainer = document.getElementById('paginationContainer');
+        const pageTitle = document.getElementById('jobsPageTitle');
+
+        function hideAllPages() { homePage.classList.add('hidden'); allJobsPage.classList.add('hidden'); aboutPage.classList.add('hidden'); }
+        function showHome() { hideAllPages(); homePage.classList.remove('hidden'); window.scrollTo(0, 0); }
+        function showAbout() { hideAllPages(); aboutPage.classList.remove('hidden'); window.scrollTo(0, 0); }
+        
+        function showAllJobs(pageNum = 1) { 
+            hideAllPages(); 
+            allJobsPage.classList.remove('hidden'); 
+            clearSearch(); 
+            showJobPage(pageNum);
+            window.scrollTo(0, 0); 
+        }
+
+        // --- NAVIGASI PAGINATION ---
+        function showJobPage(pageNum) {
+            document.getElementById('jobs-p1').classList.add('hidden');
+            document.getElementById('jobs-p2').classList.add('hidden');
+            document.getElementById('jobs-p3').classList.add('hidden');
+            document.getElementById('btn-p1').classList.remove('active');
+            document.getElementById('btn-p2').classList.remove('active');
+            document.getElementById('btn-p3').classList.remove('active');
+
+            document.getElementById('jobs-p' + pageNum).classList.remove('hidden');
+            document.getElementById('btn-p' + pageNum).classList.add('active');
+        }
+
+        // --- SEARCH ---
+        function handleSearch(source) {
+            let keyword = "";
+            if(source === 'hero') keyword = document.getElementById('heroSearchInput').value.toLowerCase();
+            if(!keyword) { alert("Silakan masukkan kata kunci!"); return; }
+            hideAllPages(); allJobsPage.classList.remove('hidden');
+            paginationContainer.classList.add('hidden');
+            searchResultsContainer.classList.remove('hidden');
+            pageTitle.innerText = "Hasil Pencarian: \"" + keyword + "\"";
+
+            const grid = document.getElementById('searchResultsGrid');
+            grid.innerHTML = "";
+            let foundCount = 0;
+            const allCards = document.querySelectorAll('.job-page .job-card');
+
+            allCards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if(text.includes(keyword)) {
+                    const clonedCard = card.cloneNode(true);
+                    grid.appendChild(clonedCard);
+                    foundCount++;
+                }
+            });
+            document.getElementById('searchCount').innerText = foundCount + " lowongan ditemukan.";
+            if(foundCount === 0) grid.innerHTML = "<p style='color:#666;'>Maaf, tidak ada lowongan yang cocok.</p>";
+        }
+
+        function clearSearch() {
+            paginationContainer.classList.remove('hidden');
+            searchResultsContainer.classList.add('hidden');
+            pageTitle.innerText = "Semua Lowongan Tersedia";
+            document.getElementById('heroSearchInput').value = "";
+        }
+
+        // --- TTS UPDATE (Termasuk Kriteria) ---
+        let speech = new SpeechSynthesisUtterance(); let currentBtn = null;
+        function readJob(btn) { 
+            window.speechSynthesis.cancel(); 
+            if (currentBtn===btn){resetIcon(btn);currentBtn=null;return;} 
+            if(currentBtn)resetIcon(currentBtn); 
+            currentBtn=btn;btn.innerHTML='Stop';btn.classList.add('active'); 
+            const card=btn.closest('.job-card'); 
+            const t=card.querySelector('.job-title').innerText; 
+            const c=card.querySelector('.company-name').innerText; 
+            const d=card.querySelector('.job-desc').innerText;
+            // Ambil text kriteria, ganti baris baru dengan koma agar jeda enak didengar
+            const criteriaList = card.querySelector('.job-criteria').innerText.replace(/\n/g, ", ");
+            
+            speech.text=`Posisi: ${t}. Di ${c}. Deskripsi: ${d}. Kriteria Kandidat: ${criteriaList}`; 
+            speech.lang='id-ID'; 
+            window.speechSynthesis.speak(speech); 
+            speech.onend=function(){resetIcon(btn);currentBtn=null;} 
+        }
+        function resetIcon(btn) { btn.innerHTML='Baca Info'; btn.classList.remove('active'); }
+
+        // --- UTILS & AUTH ---
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        let currentFontSize = 100; function toggleTextSize(){ if(currentFontSize>=130)currentFontSize=100;else currentFontSize+=10;document.body.style.fontSize=currentFontSize+"%"; }
+        
+        const modal = document.getElementById('authModal'); const loginView = document.getElementById('loginForm'); const registerView = document.getElementById('registerForm');
+        function openModal(t){modal.style.display='flex';switchView(t)} function closeModal(){modal.style.display='none'} function switchView(t){if(t==='login'){loginView.style.display='block';registerView.style.display='none'}else{loginView.style.display='none';registerView.style.display='block'}} window.onclick=function(e){if(e.target==modal)closeModal()}
+        function handleRegister(){localStorage.setItem(document.getElementById('regEmail').value,document.getElementById('regPass').value);alert("Berhasil!");switchView('login')}
+        function handleLogin(){if(localStorage.getItem(document.getElementById('loginEmail').value)===document.getElementById('loginPass').value){alert("Berhasil");closeModal();updateUI(document.getElementById('loginEmail').value)}else{alert("Gagal")}}
+        function updateUI(e){document.getElementById('navLinks').style.display='none';document.getElementById('userMenu').style.display='flex';document.getElementById('userNameDisplay').textContent="Halo, "+e.split('@')[0]}
+        function logout(){document.getElementById('navLinks').style.display='flex';document.getElementById('userMenu').style.display='none';showHome()}
+        function checkLoginForApply(){if(document.getElementById('userMenu').style.display==='flex')alert("Terkirim!");else{alert("Login dulu");openModal('login')}}
+    </script>
+</body>
+</html>
